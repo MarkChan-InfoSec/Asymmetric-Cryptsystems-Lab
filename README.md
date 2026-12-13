@@ -1,4 +1,4 @@
-# Asymmetric-Cryptsystems-Lab
+# Asymmetric-Cryptosystems-Lab
 This is an educational purposes only demonstration of basic encryption, decryption, public key and private jey using openssl in Kali Linux
 
 **Disclaimer:** This project was conducted strictly for educational purposes inside an isolated local virtual lab environment (Kali Linux & Windows 10) to demonstrate core cryptographic workflows and file integrity verification.
