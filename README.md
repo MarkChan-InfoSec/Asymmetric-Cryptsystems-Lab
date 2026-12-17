@@ -27,10 +27,16 @@ Encrypt the file using a passphrase with OpenSSL's salted stream cipher and 128-
 ```bash
 # Basic salted encryption
 openssl enc -salt -in secret.txt -out secret.enc
+```
+<img width="975" height="469" alt="image" src="https://github.com/user-attachments/assets/658d785c-5bb2-4aa3-9670-7619b3489c0e" />
 
+```
 # AES-128-CBC encryption
 openssl enc -aes-128-cbc -salt -in secret.txt -out secret.aes
+```
+<img width="975" height="469" alt="image" src="https://github.com/user-attachments/assets/cbe57eef-3aff-47f6-9f2f-08ccfdc3c645" />
 
+```
 # Verify encrypted file type
 file secret.aes
 ```
@@ -40,23 +46,34 @@ Generate a **2048-bit RSA private key** and extract the corresponding **public k
 ```bash
 # Generate private key
 openssl genrsa -out private.pem 2048
+```
+<img width="975" height="469" alt="image" src="https://github.com/user-attachments/assets/fc8760c5-4181-445b-9078-0cd07d052b42" />
 
+```
 # Extract public key from private key
 openssl rsa -in private.pem -out public.pem -outform PEM -pubout
 ```
+
 
 ### 4. Public-Key Encryption & Private-Key Decryption
 Encrypt the plaintext file using the recipient's **public key** (`public.pem`), then decrypt the resulting ciphertext (`file.ssl`) using the matching **private key** (`private.pem`):
 ```bash
 # Encrypt using public key
 openssl pkeyutl -encrypt -pubin -inkey public.pem -in secret.txt -out file.ssl
+```
+<img width="975" height="469" alt="image" src="https://github.com/user-attachments/assets/6026614b-56bb-4992-b9ef-63e16548d345" />
 
+```
 # Decrypt using private key
 openssl pkeyutl -decrypt -inkey private.pem -in file.ssl -out decrypted_secret.txt
+```
+<img width="1406" height="185" alt="image" src="https://github.com/user-attachments/assets/080cbf5e-2661-469c-adea-68b87923e94d" />
 
+```
 # Verify recovered plaintext
 cat decrypted_secret.txt
 ```
+<img width="1406" height="277" alt="image" src="https://github.com/user-attachments/assets/804540dc-d38f-4ffb-8ed7-edf78dcf03b6" />
 
 ---
 
@@ -82,5 +99,7 @@ CertUtil -hashfile secret.txt SHA256
 
 ## Key Security Takeaways
 * **Symmetric vs. Asymmetric Trade-offs:** AES is fast and ideal for encrypting large files, but requires securely sharing a secret passphrase. RSA solves the key-distribution problem by allowing anyone to encrypt data with a public key while restricting decryption exclusively to the private key holder.
+
 * **Key Derivation Security:** OpenSSL flags older key derivation defaults as deprecated; in production environments, adding `-iter` or `-pbkdf2` protects passphrases against brute-force attacks.
+
 * **Hash Collision Resistance:** While MD5 and SHA-1 remain useful for basic non-adversarial checksums, **SHA-256** is the standard for modern integrity verification due to known collision vulnerabilities in older algorithms.
