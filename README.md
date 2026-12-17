@@ -21,6 +21,9 @@ Create a sample text file containing a confidential message:
 echo "Confidential message for cryptographic testing." > secret.txt
 cat secret.txt
 ```
+<img width="975" height="469" alt="image" src="https://github.com/user-attachments/assets/1cf1171e-7db8-4867-875f-01cf796ad011" />
+<img width="975" height="469" alt="image" src="https://github.com/user-attachments/assets/af438584-b497-4100-ac3d-63cf67482d49" />
+<img width="975" height="469" alt="image" src="https://github.com/user-attachments/assets/1b570db6-c513-4a49-98c7-074a04fa87ac" />
 
 ### 2. Symmetric Encryption (Salted & AES-128-CBC)
 Encrypt the file using a passphrase with OpenSSL's salted stream cipher and 128-bit AES in Cipher Block Chaining (CBC) mode:
