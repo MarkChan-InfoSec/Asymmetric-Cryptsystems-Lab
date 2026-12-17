@@ -86,6 +86,12 @@ md5sum secret.txt
 sha1sum secret.txt
 sha256sum secret.txt
 ```
+MD5
+<img width="975" height="143" alt="image" src="https://github.com/user-attachments/assets/cd22577e-b8e3-4658-ac17-75e644bbb6d2" />
+SHA1
+<img width="975" height="145" alt="image" src="https://github.com/user-attachments/assets/c5bdfb7d-16e5-49a6-a02d-e98383195733" />
+SHA256
+<img width="975" height="140" alt="image" src="https://github.com/user-attachments/assets/7e86c0ef-0a9f-439f-9e13-05dfa5ccd496" />
 
 ### B. Windows Native Hashing (`CertUtil` on PowerShell)
 Generate equivalent cryptographic hashes natively on Windows 10 without third-party tools:
@@ -94,6 +100,12 @@ CertUtil -hashfile secret.txt MD5
 CertUtil -hashfile secret.txt SHA1
 CertUtil -hashfile secret.txt SHA256
 ```
+MD5
+<img width="975" height="469" alt="image" src="https://github.com/user-attachments/assets/f83f1f40-3eaf-4c4d-a0f6-e76458aaa6f6" />
+SHA1
+<img width="975" height="471" alt="image" src="https://github.com/user-attachments/assets/ec4f9eab-4614-492a-8829-3965d792647e" />
+SHA256
+<img width="975" height="471" alt="image" src="https://github.com/user-attachments/assets/6804a93c-efed-4e27-9267-aa247600e070" />
 
 ---
 
